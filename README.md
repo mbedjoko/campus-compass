@@ -1,73 +1,55 @@
-# Welcome to my  project
+# Campus Compass — Student Management System
 
-## Project info
+A university student management dashboard built with React and TypeScript. Admins, faculty and students sign in to manage and look up students, courses, departments and enrollments, and every action is recorded in an audit log.
 
-**URL**: https://studentensdpms.netlify.app/
+🔗 **Live demo:** https://studentensdpms.netlify.app/
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- **Role-based access** for three roles: admin, faculty and student
+- **Dashboard** with summary statistics and charts
+- **Students**: searchable list and individual profile pages
+- **Courses** and **Departments** management
+- **Enrollments**: link students to courses
+- **Audit log** of actions taken in the app
+- Responsive layout with a collapsible sidebar
 
-**Use my github**
+## Demo accounts
 
-Simply visit the [My Project](https://studentensdpms.netlify.app/) and start prompting.
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@university.edu` | `admin123` |
+| Faculty | `faculty@university.edu` | `faculty123` |
+| Student | `student@university.edu` | `student123` |
 
-Changes made via my github will be committed automatically to this repo.
+> Data currently comes from `src/data/mockData.ts`, and the session is kept in `localStorage`. A Supabase client is set up in `src/integrations/supabase/` for connecting a real backend.
 
-**Use your preferred IDE**
+## Tech stack
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in my github.
+- React 18, TypeScript, Vite
+- React Router, TanStack Query
+- Tailwind CSS, shadcn/ui (Radix), lucide-react, Recharts
+- react-hook-form + zod
+- Vitest + Testing Library
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Getting started
 
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+npm install
+npm run dev        # http://localhost:8080 by default
+npm run build      # production build
+npm run test       # unit tests (Vitest)
+npm run lint       # ESLint
 ```
 
-**Edit a file directly in GitHub**
+## Project structure
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Project](https://studentensdpms.netlify.app/) and click on Share -> Publish.
-
-## Can I connect a custom domain to my my github project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://studentensdpms.netlify.app/)
+```
+src/
+├── pages/         Dashboard, Students, StudentProfile, Courses, Departments,
+│                  Enrollments, AuditLog, Login
+├── components/    AppLayout, AppSidebar, StatCard, PageHeader, ui/ (shadcn)
+├── contexts/      AuthContext (demo login, roles)
+├── data/          mock data
+└── integrations/  Supabase client
+```
